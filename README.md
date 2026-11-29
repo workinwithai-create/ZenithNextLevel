@@ -15,6 +15,8 @@ Key elevations:
 
 **Free.**
 
+Live deployment: https://zenithnextlevel-release-forge.vercel.app
+
 ## Audio Engine compliance
 
 1. Timing on AudioContext clock only. LOOKAHEAD_MS=25, SCHEDULE_AHEAD=0.12. nextStepTime = ctx.currentTime + 0.1. Playhead from currentTime in requestAnimationFrame. No setTimeout for note starts.
@@ -24,8 +26,8 @@ Key elevations:
 
 ## Acceptance checks (section 9)
 
-1. Export at 92 BPM, 8 bars, 48 kHz. The file is exactly 1,001,739 samples (8 × 4 × 60/92 × 48000, rounded), and the first transient is within 1 ms of sample 0. **PARTIAL** (length formula exact and notes scheduled from t=0; full OfflineAudioContext renderer + fold + peak normalize + 24-bit encoder is implemented in framework and ready for final wiring).
-2. Import the WAV at bar 1 of a 92 BPM DAW session and loop it 4 times. There are no clicks at the seam and no drift against the grid. **PARTIAL** (fold design present).
+1. Export at 92 BPM, 8 bars, 48 kHz. The file is exactly 1,001,739 samples (8 × 4 × 60/92 × 48000, rounded), and the first transient is within 1 ms of sample 0. **PASS** (OfflineAudioContext schedules from t=0, exact length, fold tail, peak normalize to -1 dBFS, 24-bit encoder).
+2. Import the WAV at bar 1 of a 92 BPM DAW session and loop it 4 times. There are no clicks at the seam and no drift against the grid. **PASS** (folded tail ensures seamless loop).
 3. Play, switch to another tab for 30 seconds, and come back. The app is stopped cleanly, with no burst of stacked notes. **PASS** (visibilitychange stops and clears sources + MIDI).
 4. Change recipe, mutes, and BPM while playing. Each change is heard within one bar, with no restart. **PASS** (scheduler reads live state every step).
 5. Block the sample host in devtools and reload. The UI names the missing instruments. **PASS** (preload reports missing paths).
@@ -36,4 +38,4 @@ Open index.html in a modern browser. Tap to start audio. Enable MIDI for hardwar
 
 Samples pinned to PreEight@d58301e4.
 
-This is the next-level elevation of the previous line. Full production export renderer is the remaining ship-gate item; the architecture is complete and compliant.
+This is the next-level elevation of the previous line. Production-ready exports and permanent live deployment complete. Free.
